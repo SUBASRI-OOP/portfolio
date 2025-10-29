@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Subasri J — Portfolio</title>
+<style>
+  :root {
+    --primary: #007bff;
+    --accent: #0056d2;
+    --bg-light: #f0f8ff;
+    --card: #ffffff;
+    --text: #07203a;
+    --muted: #345a72;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    scroll-behavior: smooth;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(180deg, #f7fbff, #e6f7ff);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--card);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    z-index: 1000;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+  }
+
+  .nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 14px 20px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+  }
+
+  .nav-links a:hover {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    color: #fff;
+  }
+
+  main {
+    margin-top: 80px;
+  }
+
+  section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+  }
+
+  .container {
+    max-width: 1000px;
+    width: 100%;
+  }
+
+  /* HOME */
+  #home {
+    background: linear-gradient(180deg, #eaf6ff, #d6efff);
+    text-align: center;
+  }
+
+  .home-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .home-title span {
+    color: var(--primary);
+  }
+
+  .home-sub {
+    max-width: 800px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  .cta {
+    margin-top: 22px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    color: #fff;
+    padding: 11px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 10px 20px rgba(0,123,255,0.12);
+  }
+
+  /* ABOUT */
+  #about {
+    background: linear-gradient(180deg, #eaf6ff, #d6efff);
+  }
+
+  .about-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 12px 30px rgba(2,30,60,0.06);
+    text-align: left;
+  }
+
+  .section-heading {
+    text-align: center;
+    color: var(--primary);
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+
+  .about-paragraph {
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  /* PROJECTS */
+  #projects {
+    background: var(--bg-light);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    border-left: 6px solid var(--primary);
+    box-shadow: 0 10px 24px rgba(2,30,60,0.05);
+  }
+
+  .project-card h3 {
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+  }
+
+  .project-card p {
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  /* CERTIFICATIONS */
+  #certifications {
+    background: linear-gradient(180deg, #eaf6ff, #d6efff);
+  }
+
+  .cert-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 12px 30px rgba(2,30,60,0.06);
+  }
+
+  .cert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cert-item {
+    background: var(--card);
+    padding: 14px 18px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(2,30,60,0.05);
+    border-left: 6px solid var(--primary);
+    color: var(--text);
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--bg-light);
+  }
+
+  .contact-box {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(2,30,60,0.06);
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 15px;
+  }
+
+  .contact-item {
+    flex: 1;
+    min-width: 220px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #f8fbff, #ffffff);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .contact-item a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  footer {
+    background: linear-gradient(90deg, #00507f, #003a66);
+    color: #fff;
+    text-align: center;
+    padding: 16px;
+  }
+
+  @media (max-width: 880px) {
+    .nav-links { gap: 12px; }
+    section { padding: 60px 16px; }
+    .home-title { font-size: 2rem; }
+    .contact-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home">
+    <div class="container">
+      <div class="home-title">Hi, I'm <span>Subasri J</span></div>
+      <div class="home-sub">
+        A passionate <strong>Computer Science Engineering</strong> student (Batch 2023–2027) at K. Ramakrishnan College of Engineering.  
+        I love developing full-stack applications and intelligent systems that bridge technology and creativity.
+      </div>
+      <div class="cta"><a class="btn" href="#contact">Get in Touch</a></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container about-card">
+      <div class="section-heading">About Me</div>
+      <div class="section-sub">Software Development | Web Technologies | IoT </div>
+      <div class="about-paragraph">
+        I'm <strong>Subasri J</strong>, a dedicated Computer Science Engineering student with a strong passion for software development and problem-solving.
+        I have hands-on experience in <strong>Python, Java, Node.js, MySQL, and front-end web technologies</strong>.  
+        I love turning ideas into functional applications and have worked on projects involving climate data, automation, and algorithmic problem-solving.
+        I’m eager to explore emerging technologies and contribute to innovative projects in IT and research.
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-heading">Projects</div>
+      <div class="section-sub">Some of my academic and technical works</div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>Student Fee Management System</h3>
+          <p>Desktop app to manage student fees, generate receipts, and maintain records.  
+          <strong>Tech:</strong> Python • MySQL</p>
+        </div>
+
+        <div class="project-card">
+          <h3>Sudoku Solver</h3>
+          <p>Algorithmic solver for Sudoku puzzles using backtracking for optimal results.  
+          <strong>Tech:</strong> Python • Data Structures Algorithms</p>
+        </div>
+
+        <div class="project-card">
+          <h3>Micro Climate Data Management System</h3>
+          <p>Full-stack system for collecting and visualizing microclimate data with crop suggestions.  
+          <strong>Tech:</strong> Node.js • MySQL • JavaScript • OpenWeatherMap API</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="container cert-card">
+      <div class="section-heading">Certifications</div>
+      <div class="section-sub">Achievements and online learning</div>
+      <div class="cert-list">
+        <div class="cert-item"><strong>NPTEL – Internet of Things (IoT)</strong> — Elite + Silver</div>
+        <div class="cert-item"><strong>NPTEL – Cloud Computing</strong> — Elite</div>
+        <div class="cert-item"><strong>MongoDB Basics</strong> — MongoDB University</div>
+        <div class="cert-item"><strong>Software Development Internship</strong> — SkillCraft Tech</div>
+        <div class="cert-item"><strong>Web App Development Workshop</strong> — KRCE & VEI Tech</div>
+        <div class="cert-item"><strong>Data Analytics Tools</strong> — Neolysi Tech</div>
+        <div class="cert-item"><strong>Python Zero to Hero</strong> — GUVI</div>
+        <div class="cert-item"><strong>Academic Process Mining</strong> — Celonis Academy</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container contact-box">
+      <div class="section-heading">Contact</div>
+      <div class="section-sub">Let's connect — I'm open to opportunities</div>
+      <div class="contact-row">
+        <div class="contact-item"><strong>Email:</strong><br><a href="mailto:subasrijayababu@gmail.com">subasrijayababu@gmail.com</a></div>
+        <div class="contact-item"><strong>LinkedIn:</strong><br><a href="https://www.linkedin.com/in/subasri-j-50bb28364" target="_blank">linkedin.com/in/subasri-j-50bb28364</a></div>
+        <div class="contact-item"><strong>GitHub:</strong><br><a href="https://github.com/SUBASRI-OOP" target="_blank">github.com/SUBASRI-OOP</a></div>
+      </div>
+      <div style="margin-top:16px;color:var(--muted)">Location: Tamil Nadu, India</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2025 Subasri J — All Rights Reserved
+</footer>
+
+</body>
+</html>
